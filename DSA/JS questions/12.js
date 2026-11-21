@@ -139,4 +139,27 @@ function prepVowels(string) {
 
 console.log(prepVowels("javascript"));
 
-CompressionStreaml;
+// question 9
+// question 01
+// - To find longest word from a string using functions
+// Input: "I love learning JavaScript programming more than anything else.";
+
+// Output: "programming";
+
+function longestString(string) {
+  let strWord = string.split(" ");
+  let word = strWord[0];
+
+  for (let i = 0; i < strWord.length; i++) {
+    if (strWord[i].length > word.length) {
+      word = strWord[i];
+    }
+  }
+  return word;
+}
+
+console.log(
+  longestString(
+    "I love learning JavaScript programming more than anything else",
+  ),
+);
