@@ -65,6 +65,8 @@ console.log(removeDuplicate([1, 2, 2, 3, 4, 4, 5]));
 
 function palindrome(input) {
   let reverse = "";
+  input = String(input).toUpperCase();
+  // input = input.toUpperCase();
 
   for (let i = input.length - 1; i >= 0; i--) {
     reverse = reverse + input[i];
@@ -74,6 +76,83 @@ function palindrome(input) {
   } else return "its not palinrome";
 }
 
-console.log(palindrome("madam")); // true
+console.log(palindrome("mAdam")); // true
 console.log(palindrome("anna")); // true
 console.log(palindrome("hello")); // false
+console.log(palindrome(121)); // false
+
+// question4
+// String reverse without reversing of individual words (Array of elements can be reverse with reverse() method but for string it is won't possible so required to split and then join.
+// "Hello World JavaScript"
+// "JavaScript World Hello"
+
+function reverse(str) {
+  // let result = str.split(" ").reverse().join(" ");
+  let result = "";
+  let word = "";
+
+  for (let i = str.length - 1; i >= 0; i--) {
+    if (str[i] !== " ") {
+      word = str[i] + word;
+    } else {
+      if (word !== "") {
+        result = result + word + " ";
+        word = "";
+      }
+    }
+  }
+  if (word !== "") {
+    result = result + word;
+  }
+
+  return result;
+}
+
+console.log(reverse("Hello World JavaScript"));
+
+// question 5
+// String reverse with reversing of individual words
+// "Hello World JavaScript"
+// "tpircSavaJ dlroW olleH"
+
+function reverseStr(input) {
+  let result = "";
+
+  for (let i = input.length - 1; i >= 0; i--) {
+    result = result + input[i];
+  }
+  return result;
+}
+
+console.log(reverseStr("Hello World JavaScript"));
+
+// question 6
+// Check if a string is an Anagram
+// String 1	String 2	Result
+// listen	silent	Anagram
+// heart	earth	Anagram
+// hello	world	Not Anagram
+// cat	act	Anagram
+
+function isAnagram(input1, input2) {
+  if (input1.length !== input2.length) {
+    return false;
+  }
+
+  for (let i = 0; i < input1.length; i++) {
+    let found = false;
+
+    for (let j = 0; j < input2.length; j++) {
+      if (input1[i] === input2[j]) {
+        found = "true";
+        break;
+      }
+    }
+    if (found === false) {
+      return false;
+    }
+  }
+  return true;
+}
+console.log(isAnagram("listen", "silent"));
+console.log(isAnagram("hello", "world"));
